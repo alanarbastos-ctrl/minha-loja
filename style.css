@@ -1,0 +1,465 @@
+/* =========================================
+   VARIÁVEIS GLOBAIS (Paleta Neutra)
+========================================= */
+:root {
+    --primary-color: #4a5568;     /* Cinza ardósia neutro */
+    --primary-hover: #2d3748;     /* Cinza escuro para hover */
+    --secondary-color: #edf2f7;   /* Cinza bem claro para destaques */
+    --dark-color: #1a202c;        /* Cor escura para o rodapé */
+    --text-color: #2d3748;        /* Cor padrão do texto */
+    --muted-text: #718096;        /* Texto secundário */
+    --bg-color: #f7fafc;          /* Fundo geral da página */
+    --card-bg: #ffffff;           /* Fundo dos cards */
+    --border-color: #e2e8f0;      /* Bordas sutis */
+    --spacing: 15px;
+    --radius: 8px;
+  }
+  
+  /* =========================================
+     RESET
+  ========================================= */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* =========================================
+     BASE
+  ========================================= */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+  }
+  
+  /* =========================================
+     HEADER E NAVEGAÇÃO
+  ========================================= */
+  .header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .header h1 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .nav-menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: opacity 0.3s;
+  }
+  
+  .nav-menu a:hover {
+    opacity: 0.75;
+  }
+  
+  /* Compensa a altura do header fixo */
+  main {
+    margin-top: 105px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+  }
+  
+  /* =========================================
+     MINI CARRINHO
+  ========================================= */
+  .mini-cart {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    background: white;
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 2000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  #cart-count {
+    background: #e53e3e;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 7px;
+    margin-left: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  
+  .mini-cart-dropdown {
+    display: none;
+    position: absolute;
+    top: 38px;
+    right: 0;
+    width: 240px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    color: var(--text-color);
+  }
+  
+  .mini-cart:hover .mini-cart-dropdown {
+    display: block;
+  }
+  
+  .mini-cart-dropdown ul {
+    list-style: none;
+    padding: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+  
+  .mini-cart-dropdown li {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  #mini-total {
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-align: right;
+  }
+  
+  /* =========================================
+     BANNER
+  ========================================= */
+  .banner {
+    background-color: var(--secondary-color);
+    padding: 35px 20px;
+    margin: 20px 0;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.8s ease-in;
+  }
+  
+  .banner h2 {
+    margin-bottom: 8px;
+    color: var(--dark-color);
+  }
+  
+  .banner p {
+    color: var(--muted-text);
+  }
+  
+  /* =========================================
+     PRODUTOS
+  ========================================= */
+  .products {
+    padding: 20px 0;
+  }
+  
+  .products h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  #product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  
+  .product-card {
+    background-color: var(--card-bg);
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+  
+  .product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  
+  .product-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  
+  .product-card p {
+    color: var(--muted-text);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  
+  /* =========================================
+     BOTÕES PADRÃO
+  ========================================= */
+  button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+  }
+  
+  button:hover {
+    background-color: var(--primary-hover);
+  }
+  
+  /* =========================================
+     CARRINHO PRINCIPAL
+  ========================================= */
+  .cart {
+    background-color: var(--card-bg);
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    max-width: 550px;
+  }
+  
+  .cart h2 {
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  #cart-list {
+    list-style: none;
+    margin-bottom: 15px;
+  }
+  
+  #cart-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  #cart-list button {
+    background-color: #e53e3e;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+  
+  #cart-list button:hover {
+    background-color: #c53030;
+  }
+  
+  #total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-align: right;
+  }
+  
+  #finalizar-compra {
+    width: 100%;
+  }
+  
+  #mensagem-compra {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: 500;
+  }
+  
+  /* =========================================
+     SOBRE
+  ========================================= */
+  .about {
+    padding: 30px 0;
+  }
+  
+  .about-title {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .about-text {
+    text-align: center;
+    color: var(--muted-text);
+    max-width: 650px;
+    margin: 0 auto 25px auto;
+  }
+  
+  .about-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .promo-video,
+  .location {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    text-align: center;
+  }
+  
+  .promo-video h3,
+  .location h3 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+  }
+  
+  .promo-video iframe,
+  .location iframe {
+    width: 100%;
+    height: 200px;
+    border-radius: 6px;
+    border: none;
+  }
+  
+  /* =========================================
+     CONTATO E LISTA DE TAREFAS
+  ========================================= */
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px 0 40px 0;
+  }
+  
+  .contact-card,
+  .todo {
+    background: var(--card-bg);
+    padding: 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+  }
+  
+  .contact-card h2,
+  .todo h2 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  
+  .contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  input {
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid #cbd5e0;
+    font-size: 0.9rem;
+    width: 100%;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+  }
+  
+  #mensagem {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  .todo-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  
+  #lista-tarefas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  #lista-tarefas li {
+    background: var(--secondary-color);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+  
+  #lista-tarefas button {
+    background: transparent;
+    color: #e53e3e;
+    padding: 2px 6px;
+    font-weight: bold;
+  }
+  
+  #lista-tarefas button:hover {
+    background: rgba(229, 62, 62, 0.1);
+  }
+  
+  /* =========================================
+     FOOTER
+  ========================================= */
+  footer {
+    background-color: var(--dark-color);
+    color: #cbd5e0;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+  }
+  
+  /* =========================================
+     ANIMAÇÕES
+  ========================================= */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
